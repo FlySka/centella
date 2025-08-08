@@ -1,0 +1,44 @@
+{% load i18n %}
+<header class="sticky top-0 z-40 backdrop-blur bg-white/70 border-b border-gray-200">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <div class="flex h-16 items-center justify-between">
+      <a href="/" class="flex items-center gap-2">
+        <span class="text-xl font-bold tracking-tight">Centella</span>
+      </a>
+
+      <nav class="hidden sm:flex items-center gap-6">
+        <a href="/" class="font-medium hover:text-black {% if request.path == '/' %}text-black{% else %}text-gray-700{% endif %}">
+          {% trans "Home" %}
+        </a>
+        <a href="/blog/" class="font-medium hover:text-black {% if request.path|slice:':6' == '/blog/' %}text-black{% else %}text-gray-700{% endif %}">
+          {% trans "Blog" %}
+        </a>
+      </nav>
+
+      <!-- Selector de idioma (solo visible en desktop) -->
+      <form action="/i18n/setlang/" method="post" class="hidden sm:block">
+        {% csrf_token %}
+        <select name="language" onchange="this.form.submit()" class="rounded-md ring-1 ring-gray-300 px-2 py-1">
+          <option value="es" {% if request.LANGUAGE_CODE == 'es' %}selected{% endif %}>ES</option>
+          <option value="en" {% if request.LANGUAGE_CODE == 'en' %}selected{% endif %}>EN</option>
+        </select>
+      </form>
+
+      <!-- Botón hamburguesa -->
+      <button id="menu-toggle"
+              class="sm:hidden inline-flex items-center justify-center rounded-md p-2 ring-1 ring-gray-300 hover:bg-gray-100"
+              aria-label="{% trans 'Open menu' %}" aria-expanded="false" aria-controls="mobile-menu">
+
+        <svg id="icon-open" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg id="icon-close" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 hidden" viewBox="0 0 24 24" fill="currentColor"><path d="M6.4 19.2 4.8 17.6 10.4 12 4.8 6.4 6.4 4.8 12 10.4 17.6 4.8 19.2 6.4 13.6 12 19.2 17.6 17.6 19.2 12 13.6z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="sm:hidden hidden border-t border-gray-200 bg-white/90">
+    <div class="mx-auto max-w-7xl px-4 py-3 space-y-2">
+      <a href="/" class="block font-medium hover:text-black">{% trans "Home" %}</a>
+      <a href="/blog/" class="block font-medium hover:text-black">{% trans "Blog" %}</a>
+    </div>
+  </div>
+</header>

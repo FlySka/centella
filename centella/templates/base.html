@@ -1,0 +1,70 @@
+{% load static wagtailcore_tags wagtailuserbar i18n %}
+<!DOCTYPE html>
+<html lang="{{ request.LANGUAGE_CODE|default:'es' }}">
+  <head>
+    <meta charset="utf-8" />
+    <title>
+      {% block title %}
+        {% if page.seo_title %}{{ page.seo_title }}{% else %}{{ page.title }}{% endif %}
+      {% endblock %}
+      {% block title_suffix %}
+        {% wagtail_site as current_site %}
+        {% if current_site and current_site.site_name %}- {{ current_site.site_name }}{% endif %}
+      {% endblock %}
+    </title>
+    {% if page.search_description %}
+      <meta name="description" content="{{ page.search_description }}" />
+    {% endif %}
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    {% if request.in_preview_panel %}<base target="_blank">{% endif %}
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/tailwind.css' %}">
+    {% block extra_css %}{% endblock %}
+  </head>
+
+  <body class="min-h-screen bg-gray-50 text-gray-900 {% block body_class %}{% endblock %}">
+    {% wagtailuserbar %}
+
+    {# Navbar reusable #}
+    {% include "partials/navbar.html" %}
+
+    <!-- MAIN -->
+    <main class="mx-auto max-w-7xl px-4 sm:px-6 py-10">
+      {% block content %}{% endblock %}
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-gray-200 bg-white/60">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 py-8 text-sm text-gray-600 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <p>© {{ now|date:"Y" }} Centella</p>
+        <div class="flex items-center gap-4">
+          <a href="/blog/" class="hover:text-black">{% trans "Blog" %}</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JS global -->
+    <script src="{% static 'js/centella.js' %}"></script>
+    <script>
+      (function () {
+        const btn = document.getElementById('menu-toggle');
+        const menu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('icon-open');
+        const iconClose = document.getElementById('icon-close');
+        if (!btn || !menu) return;
+        btn.addEventListener('click', () => {
+          const isOpen = !menu.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', String(isOpen));
+          if (iconOpen && iconClose) {
+            iconOpen.classList.toggle('hidden', isOpen);
+            iconClose.classList.toggle('hidden', !isOpen);
+          }
+        });
+      })();
+    </script>
+
+    {% block extra_js %}{% endblock %}
+  </body>
+</html>
